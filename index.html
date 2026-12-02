@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit Converter</title>
+<style>
+body{font-family:Arial;background:#e0f2fe;padding:30px}
+main{max-width:420px;margin:auto;background:white;padding:25px;border-radius:12px}
+input,select,button{width:100%;padding:12px;margin:8px 0;box-sizing:border-box}
+button{background:#0284c7;color:white;border:0;cursor:pointer}
+#result{font-size:22px;font-weight:bold}
+</style>
+</head>
+<body>
+<main>
+<h1>Unit Converter</h1>
+<input id="value" type="number" placeholder="Enter value">
+<select id="conversion">
+<option value="cm">Centimeter to Inch</option>
+<option value="inch">Inch to Centimeter</option>
+<option value="kg">Kilogram to Pound</option>
+<option value="lb">Pound to Kilogram</option>
+</select>
+<button onclick="convert()">Convert</button>
+<p id="result">Result will appear here</p>
+</main>
+<script>
+function convert(){
+let n=Number(value.value);
+if(value.value.trim()===""||!Number.isFinite(n)){
+result.textContent="Enter a valid number.";return;
+}
+let type=conversion.value,r,label;
+if(type==="cm"){r=n/2.54;label="inches"}
+if(type==="inch"){r=n*2.54;label="cm"}
+if(type==="kg"){r=n*2.20462;label="lb"}
+if(type==="lb"){r=n/2.20462;label="kg"}
+result.textContent=`${r.toFixed(2)} ${label}`;
+}
+</script>
+</body>
+</html>
