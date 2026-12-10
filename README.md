@@ -11,3 +11,5 @@ Provide accurate and easy unit conversions.
 - Support additional measurement units.
 ## Usage Tips
 Double-check the selected measurement units.
+## Testing Checklist
+- [ ] Verify conversion results using known values.
